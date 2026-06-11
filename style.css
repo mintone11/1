@@ -1,0 +1,200 @@
+:root { --mc:#FFB7C5; --ma:#FF8FAF; }
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:100%; height:100%; overflow:hidden; cursor:none; }
+nav.sn, nav.sn * { cursor:pointer !important; }
+body { background:#f0ece4; font-family:'Noto Sans KR',sans-serif; }
+
+/* 전체화면 이미지 레이어 */
+#map { position:fixed; inset:0; z-index:0; }
+.lay { position:absolute; inset:0; opacity:0; transition:opacity 1s ease; pointer-events:none; }
+.lay.on { opacity:1; pointer-events:auto; }
+.lay img { width:100%; height:100%; object-fit:cover; object-position:center; display:block; }
+
+/* 계절 내비게이션 */
+nav.sn {
+  position:fixed; top:18px; left:50%; transform:translateX(-50%);
+  z-index:300; display:flex;
+  background:rgba(6,8,16,.55); border:1px solid rgba(255,255,255,.12);
+  border-radius:50px; padding:5px; backdrop-filter:blur(14px); gap:2px;
+}
+.sb {
+  border:none; background:transparent;
+  color:rgba(255,255,255,.55);
+  font-family:'Nanum Pen Script', cursive;
+  font-size:17px; letter-spacing:.08em;
+  padding:7px 22px; border-radius:45px; cursor:pointer;
+  transition:all .22s ease; white-space:nowrap;
+  position:relative; overflow:hidden;
+  min-width:64px; text-align:center;
+}
+/* 文字层 */
+.sb .txt { display:inline; transition:opacity .2s; }
+/* 图标层 — 平时隐藏，hover时显示 */
+.sb .ico {
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:26px; opacity:0;
+  transition:opacity .2s;
+  pointer-events:none;
+}
+.sb:hover .txt { opacity:0; }
+.sb:hover .ico { opacity:1; }
+.sb:hover { background:rgba(255,255,255,.1); }
+.sb.on { color:#fff; }
+.sb.sp.on { background:rgba(255,183,197,.28); }
+.sb.su.on { background:rgba(244,200,66,.22); }
+.sb.au.on { background:rgba(212,135,78,.28); }
+.sb.wi.on { background:rgba(135,206,235,.24); }
+
+/* 제목 — nav 아래 중앙 */
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap');
+#ttl {
+  position:fixed; top:82px; left:50%; transform:translateX(-50%);
+  z-index:300; pointer-events:none; text-align:center; white-space:nowrap;
+}
+#ttl .kr {
+  font-family:'Nanum Pen Script', cursive;
+  font-size:52px; font-weight:400;
+  color:#3d2b1f;
+  letter-spacing:.06em;
+}
+#ttl .zh {
+  font-family:'Nanum Pen Script', cursive;
+  font-size:16px; color:#6b4c38;
+  letter-spacing:.3em;
+  margin-top:2px;
+}
+
+/* 핀 */
+.pin {
+  position:fixed; transform:translate(-50%,-50%);
+  cursor:none; z-index:30;
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1);
+}
+.pin:hover, .pin.near { transform:translate(-50%,-60%) scale(1.25); }
+
+.pl {
+  position:absolute; left:26px; top:50%; transform:translateY(-50%);
+  white-space:nowrap; font-family:'Noto Serif KR',serif;
+  font-size:11px; font-weight:300; color:#fff;
+  text-shadow:0 1px 5px rgba(0,0,0,.98),0 0 14px rgba(0,0,0,.85);
+  opacity:0; transition:opacity .22s; pointer-events:none;
+}
+.pin:hover .pl { opacity:1; }
+
+/* 인물 커서 */
+#cur {
+  position:fixed; top:0; left:0; z-index:9999;
+  pointer-events:none;
+  will-change:transform;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  transition:opacity .15s;
+}
+#cur img {
+  height:100px; width:auto; display:block;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.3));
+  image-rendering:auto;
+}
+
+/* 마스코트 제거됨 */
+.pu {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:28px; height:28px; border-radius:50%;
+  animation:pu 2.8s ease-out infinite; pointer-events:none;
+}
+@keyframes pu {
+  0%   { opacity:.82; transform:translate(-50%,-50%) scale(.5); }
+  100% { opacity:0;   transform:translate(-50%,-50%) scale(2.8); }
+}
+
+/* 정보 카드 */
+#card {
+  position:fixed; bottom:-420px; left:50%; transform:translateX(-50%);
+  width:min(460px,92vw); z-index:500;
+  transition:bottom .45s cubic-bezier(.25,.46,.45,.94); pointer-events:none;
+}
+#card.on { bottom:28px; pointer-events:auto; cursor:auto; }
+#card.on * { cursor:auto; }
+.cb {
+  position:relative; background:rgba(5,7,16,.93);
+  border:1px solid rgba(255,255,255,.08); border-radius:22px;
+  padding:26px 30px 24px; backdrop-filter:blur(32px); overflow:hidden;
+}
+.cbar { position:absolute; top:0; left:0; right:0; height:3px; border-radius:22px 22px 0 0; }
+.cx {
+  position:absolute; top:16px; right:18px;
+  width:30px; height:30px; border-radius:50%;
+  background:rgba(255,255,255,.07); border:none;
+  color:rgba(255,255,255,.3); font-size:14px; cursor:none;
+  display:flex; align-items:center; justify-content:center; transition:all .2s;
+}
+.cx:hover { background:rgba(255,255,255,.15); color:#fff; }
+
+/* 카드 이미지 플레이스홀더 */
+#cimg {
+  width:100%; height:140px; border-radius:12px;
+  background:rgba(255,255,255,.06);
+  border:1px dashed rgba(255,255,255,.12);
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:16px; overflow:hidden;
+}
+#cimg span {
+  font-size:11px; color:rgba(255,255,255,.2);
+  letter-spacing:.1em;
+}
+#cimg img { width:100%; height:100%; object-fit:cover; border-radius:12px; display:none; }
+
+#ct {
+  display:inline-block; font-size:10px; letter-spacing:.2em;
+  padding:4px 14px; border-radius:20px; margin-bottom:12px;
+}
+.tsp { background:rgba(255,183,197,.15); color:#FFB7C5; border:1px solid rgba(255,183,197,.32); }
+.tsu { background:rgba(244,200,66,.15);  color:#F4C842;  border:1px solid rgba(244,200,66,.32);  }
+.tau { background:rgba(212,135,78,.15);  color:#D4874E;  border:1px solid rgba(212,135,78,.32);  }
+.twi { background:rgba(135,206,235,.15); color:#87CEEB;  border:1px solid rgba(135,206,235,.32); }
+#cn { font-family:'Noto Serif KR',serif; font-size:18px; font-weight:600; color:#fff; margin-bottom:10px; line-height:1.4; }
+#cd { font-size:13px; color:rgba(255,255,255,.54); line-height:1.9; }
+
+/* 미리보기 카드 */
+#preview {
+  position:fixed; bottom:-120px; left:50%; transform:translateX(-50%);
+  width:min(320px,80vw); z-index:490;
+  background:rgba(5,7,16,.82); border:1px solid rgba(255,255,255,.1);
+  border-radius:16px; padding:14px 20px 12px;
+  backdrop-filter:blur(20px); pointer-events:none;
+  transition:bottom .3s cubic-bezier(.25,.46,.45,.94), opacity .2s;
+  opacity:0;
+}
+#preview.on { bottom:36px; opacity:1; }
+.pv-tag {
+  font-size:10px; letter-spacing:.18em;
+  padding:3px 10px; border-radius:14px;
+  display:inline-block; margin-bottom:8px;
+}
+.pv-name {
+  font-family:'Noto Serif KR',serif; font-size:16px;
+  color:#fff; font-weight:600; margin-bottom:4px;
+}
+.pv-hint { font-size:10px; color:rgba(255,255,255,.3); letter-spacing:.08em; }
+
+/* 힌트 텍스트 */
+.ht {
+  position:fixed; bottom:11px; left:50%; transform:translateX(-50%);
+  font-size:10px; color:rgba(255,255,255,.18); letter-spacing:.12em;
+  z-index:200; pointer-events:none; white-space:nowrap;
+}
+/* 커서 포인터 점 */
+#cur-dot {
+  position:absolute;
+  bottom:-4px;
+  left:50%;
+  transform:translateX(-50%);
+  width:8px; height:8px;
+  background:#fff;
+  border:2px solid #333;
+  border-radius:50%;
+  box-shadow:0 1px 4px rgba(0,0,0,.5);
+  pointer-events:none;
+}
